@@ -495,7 +495,7 @@ def fig5():
     ax.set_xlabel("Structural readiness (0–1)")
     ax.set_ylabel("Biological evidence (0–1)")
     ax.set_title("Structure-ready and evidence-rich is a small corner", pad=6, loc="left", fontsize=6.8)
-    ax.legend(handles=[Line2D([], [], marker="o", color=TEAL, ls="", ms=5, label="L1 linked"), Line2D([], [], marker="o", color=ORANGE, ls="", ms=5, label="L3 unlinked sequence"), Line2D([], [], marker="o", color=RED, ls="", ms=5, label="L4 no sequence"),
+    ax.legend(handles=[Line2D([], [], marker="o", color=TEAL, ls="", ms=5, label="L1 structural counterpart"), Line2D([], [], marker="o", color=ORANGE, ls="", ms=5, label="L3 unlinked sequence"), Line2D([], [], marker="o", color=RED, ls="", ms=5, label="L4 sequence unresolved"),
                        Line2D([], [], marker="o", mfc="white", mec=ps.INK, color=ps.INK, ls="", ms=5, mew=1.4, label="outline: high verification priority")], loc="lower right", fontsize=5.4)
     ps.grid(ax, "both")
     ps.save(fig, FIG, "fig_05_rank_uncertainty_and_readiness")
@@ -735,7 +735,7 @@ def fig5():
     ax.set_xlabel("Structural readiness (0–1)")
     ax.set_ylabel("Biological evidence (0–1)")
     ax.set_title("Structure-ready and evidence-rich is a small corner", pad=7, loc="left", fontsize=6.8)
-    ax.legend(handles=[Line2D([], [], marker="o", color=TEAL, ls="", ms=5, label="L1 linked"), Line2D([], [], marker="o", color=ORANGE, ls="", ms=5, label="L3 unlinked sequence"), Line2D([], [], marker="o", color=RED, ls="", ms=5, label="L4 no sequence"),
+    ax.legend(handles=[Line2D([], [], marker="o", color=TEAL, ls="", ms=5, label="L1 structural counterpart"), Line2D([], [], marker="o", color=ORANGE, ls="", ms=5, label="L3 unlinked sequence"), Line2D([], [], marker="o", color=RED, ls="", ms=5, label="L4 sequence unresolved"),
                        Line2D([], [], marker="o", mfc="white", mec=ps.INK, color=ps.INK, ls="", ms=5, mew=1.4, label="outline: high verification priority")], loc="lower right", fontsize=5.6)
     ps.grid(ax, "both")
     ps.save(fig, FIG, "fig_05_rank_uncertainty_and_readiness")
