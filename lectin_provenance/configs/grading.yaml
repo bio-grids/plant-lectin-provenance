@@ -1,0 +1,17 @@
+# Anticancer evidence grades A-D, declared before grades were computed.
+# Flags are computed per candidate over its non-excluded anticancer papers from validated evidence.
+flags:
+  any_growth_inhibition: At least one cancer-cell growth-inhibition percentage was reported with a named cancer model in the same sentence.
+  multi_model: At least two distinct cancer models showed positive growth inhibition (a model named after a negation such as "no inhibitory effect" does not count).
+  in_vivo: An in vivo tumour-bearing mouse experiment was reported.
+  mechanism: Apoptosis or cell-cycle evidence was reported.
+  sugar_blocking_full_text: A carbohydrate-dependence or sugar-blocking test of the cancer-cell effect was found in verified open-access full text.
+  multi_model_or_in_vivo: multi_model or in_vivo.
+rules:   # evaluated in order; first rule whose required flags are all true gives the grade
+  - {grade: A, require: [multi_model, mechanism, sugar_blocking_full_text]}
+  - {grade: B, require: [mechanism, multi_model_or_in_vivo]}
+  - {grade: C, require: [any_growth_inhibition]}
+  - {grade: D, require: []}
+quality_annotations:
+  single_network: All anticancer papers of the candidate share an author with the network author identified by the audit. Not a grade input; reported for transparency.
+negation_pattern: "(?i)\\b(no|not|unable to|failed to|without)\\b[^.;]{0,40}$"

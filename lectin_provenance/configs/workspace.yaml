@@ -1,0 +1,28 @@
+# Study configuration: container images, models, data locations, random seeds and controlled vocabularies.
+containers:
+  md_analysis: firesimulations/md-analysis:2.11.0-r1
+  cadd_prep: firesimulations/cadd-prep:26.0-r1
+  esm: firesimulations/esm:2-cuda12.8-r1
+  phylo: firesimulations/phylo:1.0-r1
+  interaction_profiler: firesimulations/interaction-profiler:3.0.1-r1
+esm_models:
+  primary: facebook/esm2_t33_650M_UR50D
+  ablation: facebook/esm2_t12_35M_UR50D
+
+paths:
+  raw: lectin_provenance/data/raw
+  literature: lectin_provenance/data/literature
+  sequences: lectin_provenance/data/sequences
+  structures: lectin_provenance/data/structures
+  tables: lectin_provenance/outputs/tables
+  figures: lectin_provenance/outputs/figures
+
+seeds:
+  global: 2026
+  sensitivity_draws: 2026
+  sequence_control: 2026
+
+vocabularies:
+  identity_levels: [L1, L2, L3, L4]
+  anticancer_grades: [A, B, C, D]
+  structure_classes: [experimental, alphafold, colabfold]

@@ -1,0 +1,57 @@
+version: 1
+criteria:
+  identity:
+    weight: 0.25
+    criterion_source: preparation identity
+    scale:
+      L1: 1.0
+      L2: 0.67
+      L3: 0.33
+      L4: 0.0
+  structure:
+    weight: 0.20
+    criterion_source: structure assembly
+    scale:
+      experimental_complete_assembly: 1.0
+      experimental_partial_or_close_homolog_template: 0.67
+      predicted_only_above_plddt_threshold: 0.33
+      none: 0.0
+  glycan_evidence:
+    weight: 0.20
+    criterion_source: citation-network analysis
+    scale:
+      array_or_quantitative_binding_with_sugar_inhibition: 1.0
+      named_sugar_inhibition_of_hemagglutination: 0.67
+      hemagglutination_only: 0.33
+      none: 0.0
+  anticancer_evidence:
+    weight: 0.20
+    criterion_source: anticancer evidence grading
+    scale:
+      A: 1.0
+      B: 0.67
+      C: 0.33
+      D: 0.0
+  crd_pocket_feasibility:
+    weight: 0.15
+    criterion_source: pocket descriptors
+    definition: >
+      Continuous score in [0, 1] equal to the fraction of conserved CRD metal and sugar-site residues
+      multiplied by the structure confidence factor (1.0 experimental, pLDDT/100 predicted).
+      Candidates without a CRD model score 0.
+
+exclusion_criteria:
+  - id: X1
+    rule: Species not resolved to a binomial name in the primary reference.
+  - id: X2
+    rule: No primary peer-reviewed report that purifies or characterizes the lectin.
+  - id: X3
+    rule: Identity level L4 is excluded from quantitative 3D modeling claims but remains in the ranking with identity score 0.
+  - id: X4
+    rule: Retracted or superseded reports are excluded from evidence grading.
+
+sensitivity:
+  dirichlet_draws: 1000
+  dirichlet_concentration: 20
+  seed: 2026
+  leave_one_criterion_out: true

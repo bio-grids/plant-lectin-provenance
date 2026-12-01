@@ -1,0 +1,120 @@
+# Deterministic L1-L4 molecular identity assignment rules.
+# Pre-declared before candidate scoring; no unverified species-only hits or L-type receptor kinases promote to L1/L2.
+
+levels:
+  L1:
+    label: Sequence and experimental 3D structure verified
+    require:
+      - verified_soluble_lectin_sequence
+      - experimental_pdb_structure
+      - preparation_link_confirmed
+  L2:
+    label: Complete verified sequence linked to characterized protein (no PDB)
+    require:
+      - verified_soluble_lectin_sequence
+      - preparation_link_confirmed
+  L3:
+    label: Partial peptides or species-level lectin sequence without verified preparation link
+    require:
+      - verified_soluble_lectin_sequence_or_partial
+  L4:
+    label: Purification mass and hemagglutination only (no verified soluble lectin sequence)
+    require: []
+
+# Verified candidate-specific linkage determinations combining PDB/UniProt/NCBI mass & specificity checks.
+# Receptor-like protein kinases and chloroplast RNA polymerases (e.g., rpoB/rpoC hits) are excluded from soluble lectin hits.
+known_species_synonyms:
+  TCSL: ["Trichosanthes anguina"]
+  AGL: ["Amaranthus tricolor"]
+  JACALIN: ["Artocarpus heterophyllus", "Artocarpus integer"]
+
+exclude_title_keywords:
+  - "receptor kinase"
+  - "receptor-like"
+  - "protein kinase"
+  - "ubiquitin"
+  - "RNA polymerase"
+  - "chloroplast"
+  - "ribulose"
+  - "acyl-lipid"
+  - "trypsin inhibitor"
+  - "elastase inhibitor"
+  - "protease inhibitor"
+
+# Explicit linkage audit rules per candidate (determines preparation_link_confirmed and documents mass/specificity reconciliation).
+preparation_links:
+  DLLII:
+    expected_mw_kda: [28.815, 30.746]
+    primary_accession: B3EWQ9
+    preparation_link_confirmed: true
+    link_evidence: "UniProtKB/Swiss-Prot B3EWQ9 primary curation of PMID 18787949 (alpha 281 aa 30,746 Da, beta 263 aa 28,815 Da) + crystal structures 3UJQ, 3UJO, 3UL2, 3UK9 (PMID 23794513)."
+  FRIL:
+    expected_mw_kda: [27.0, 30.0]
+    primary_accession: Q9ZTA9
+    preparation_link_confirmed: true
+    link_evidence: "UniProt Q9ZTA9 (272 aa) + 1QMO and 9VBW/9VBX/9VBY/9VBZ/9VC0 crystal/cryo-EM structures (PMID 41786775)."
+  TCSL:
+    expected_mw_kda: [56.0, 58.0]
+    primary_accession: U3KRF8
+    preparation_link_confirmed: true
+    link_evidence: "UniProt U3KRF8 (Trichosanthes anguina, taxonomic synonym of T. cucumerina; 519 aa, 57,815 Da precursor cleaved into disulfide Aalpha/Abeta+B chains matching 56 kDa native / 34+22 kDa subunits) + PDB 4HR6, 5Y42, 5Y97."
+  MCL:
+    expected_mw_kda: [60.0, 120.0]
+    primary_accession: B7X8M2
+    preparation_link_confirmed: true
+    link_evidence: "UniProt B7X8M2 (Momordica charantia galactose-specific seed lectin / Type-II RIP MCL, 547 aa, 60,994 Da heterodimer) + PDB 4Z8S, 4Z9W, 4ZA3, 4ZBV, 4ZFU, 4ZFW, 4ZFY, 4ZGR, 4ZLB."
+  JACALIN:
+    expected_mw_kda: [16.5, 66.0]
+    primary_accession: P18670
+    preparation_link_confirmed: true
+    link_evidence: "UniProt P18670/P18671/P18673 (Jacalin alpha 133 aa + beta 20 aa tetramer) + PDB 1JAC, 1KU8, 1M26, 1PXD (PMID 12206779)."
+  PEA:
+    expected_mw_kda: [25.0, 50.0]
+    primary_accession: P02867
+    preparation_link_confirmed: true
+    link_evidence: "UniProt P02867 (Pisum sativum lectin, 275 aa) + PDB 2BQP, 1BQP, 1HKD, 1OFS, 1RIN (PMID 3782132)."
+  PNA:
+    expected_mw_kda: [27.0, 110.0]
+    primary_accession: P02872
+    preparation_link_confirmed: true
+    link_evidence: "UniProt P02872 (Arachis hypogaea galactose-binding PNA, 273 aa) + PDB 1BZW, 1CIW, 1CR7, 2PEL (PMID 8278370)."
+  SBA:
+    expected_mw_kda: [30.0, 120.0]
+    primary_accession: P05046
+    preparation_link_confirmed: true
+    link_evidence: "UniProt P05046 (Glycine max agglutinin SBA, 285 aa) + PDB 1G9F, 1SBD, 1SBE, 1SBF (PMID 7711015)."
+  LCA:
+    expected_mw_kda: [25.0, 50.0]
+    primary_accession: P02870
+    preparation_link_confirmed: true
+    link_evidence: "UniProt P02870 (Lens culinaris lentil lectin, 275 aa) + PDB 1LEM, 1LEN, 1LES, 2LAL (PMID 8260509)."
+  AML:
+    expected_mw_kda: [11.0]
+    primary_accession: ABC69036.1
+    preparation_link_confirmed: false
+    link_evidence: "GenBank DQ340864 / ABC69036.1 encodes a 270 aa (29.7 kDa) mannose-binding lectin precursor (PMID 17167199), whereas BD AML (PMID 38614377) reports 11.0 kDa subunits with no peptide MS linkage (Anomaly A2)."
+  MOSL:
+    expected_mw_kda: [17.0]
+    primary_accession: A0A1S6EK91
+    preparation_link_confirmed: false
+    link_evidence: "UniProt A0A1S6EK91 (Morintide mO1, 79 aa, 7.78 kDa, PDB 5WUZ) is a chitin-binding hevein peptide mismatching 17.0 kDa Gal/Man-inhibited MOSL (PMID 29037871)."
+  PgL:
+    expected_mw_kda: [28.0]
+    primary_accession: A0A218WWV0
+    preparation_link_confirmed: false
+    link_evidence: "UniProt A0A218WWV0 (184 aa, 20.18 kDa, computational RefSeq prediction XP_031387758.1 Jacalin-related lectin 19) exists for Punica granatum, but lacks protein-level linkage and mismatches 28.0 kDa Man/Glc-inhibited PgL (PMID 38037833)."
+  STL:
+    expected_mw_kda: []
+    primary_accession: Q9S8M0
+    preparation_link_confirmed: false
+    link_evidence: "UniProtKB/Swiss-Prot Q9S8M0 (323 aa, 33.55 kDa chitin-binding lectin 1 PL-I) exists for Solanum tuberosum, but PMID 26733170 (local Sheel cultivar) reports neither subunit mass nor peptide sequence linking the two."
+  CPL:
+    expected_mw_kda: [30.0]
+    primary_accession: XP_023539762.2
+    preparation_link_confirmed: false
+    link_evidence: "NCBI RefSeq PP2 phloem lectin sequences (e.g. XP_023539762.2, 301 aa) exist for Cucurbita pepo, and PMC11174025 compares PP2 motifs, but explicitly notes lack of N-terminal sequencing or MS verification."
+  AGL:
+    expected_mw_kda: [15.0]
+    primary_accession: A0SZY6
+    preparation_link_confirmed: false
+    link_evidence: "UniProt A0SZY6 (Amaranthus tricolor antimicrobial chitin-binding peptide, 86 aa, 8.9 kDa) mismatches 15.0 kDa GalNAc-specific BD AGL (PMID 33878355); no amaranthin-like AGL sequence is linked."

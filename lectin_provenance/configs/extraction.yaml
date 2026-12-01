@@ -1,0 +1,20 @@
+# Extractor acceptance criteria, declared before the first validation run.
+gold_standard: lectin_provenance/data/literature/extractor_reference_annotations.yaml
+min_gold_papers: 25
+acceptance:
+  min_precision: 0.90
+  min_recall: 0.80
+  numeric_unit_accuracy_min: 0.95
+fields:
+  - mw_kda
+  - inhibitory_sugar
+  - cell_line
+  - growth_inhibition_pct
+  - potency
+  - in_vivo
+  - mechanism
+  - sugar_blocking
+policy: >
+  A field is accepted for the registry only if its validation precision, recall and numeric unit accuracy meet
+  the thresholds above. Values of fields that fail are kept as unverified and require manual confirmation.
+  Every accepted value must also pass the verbatim-quote check.

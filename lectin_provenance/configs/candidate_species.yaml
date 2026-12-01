@@ -1,0 +1,179 @@
+# Candidate lectin dossiers. Reference identifiers were checked against Europe PMC on 2026-11-21.
+# `plan_hints` carry accession or structure identifiers taken from the source literature. They are unverified until sequence provenance is retrieved.
+# role: project_target (DLL-II), bd_candidate (anticancer lectin study with Bangladeshi affiliation expected) or reference_comparator (structure or specificity reference).
+# A bd_candidate flag is a search expectation. The registry records the affiliation check per paper (bangladesh_affiliation).
+snapshot: plant_lectin_snapshot
+manifest: lectin_provenance/data/literature/literature_snapshot_manifest.json
+
+candidates:
+  - id: DLLII
+    species: Lablab purpureus
+    synonym: Dolichos lablab
+    lectin: DLL-II
+    role: project_target
+    plan_hints: {uniprot: B3EWQ9, pdb: [3UJQ, 3UJO, 3UL2, 3UK9]}
+    references:
+      - {key: dllii_primary_structure_2009, pmid: "18787949"}
+      - {key: dllii_cooperativity_2012, pmid: "22613075"}
+      - {key: dllii_adenine_2013, pmid: "23794513"}
+  - id: FRIL
+    species: Lablab purpureus
+    synonym: Dolichos lablab
+    lectin: FRIL
+    role: reference_comparator
+    plan_hints: {pdb: [1QMO, 9VBW]}
+    references:
+      - {key: fril_engineering_2026, pmid: "41786775"}
+  - id: MZSL
+    species: Manilkara zapota
+    lectin: MZSL
+    role: bd_candidate
+    plan_hints: {pmcid: PMC10835259}
+    references:
+      - {key: mzsl_2024, pmid: "38312555"}
+  - id: AML
+    species: Alocasia macrorrhiza
+    lectin: AML
+    role: bd_candidate
+    plan_hints: {genbank: DQ340864}
+    references:
+      - {key: aml_2024, pmid: "38614377"}
+      - {key: aml_cdna_2006, pmid: "17167199"}
+  - id: KRL2
+    species: Kaempferia rotunda
+    lectin: KRL-2
+    role: bd_candidate
+    references:
+      - {key: krl2_eac_2017, pmid: "28461165"}
+  - id: KRL
+    species: Kaempferia rotunda
+    lectin: KRL
+    role: bd_candidate
+    references:
+      - {key: krl_colon_2019, pmid: "31505204"}
+      - {key: krl_eac_2011, pmid: "21707523"}
+      - {key: krl_antibacterial_apoptosis_2014, pmid: "24449374"}
+  - id: TDSL
+    species: Trichosanthes dioica
+    lectin: TDSL
+    role: bd_candidate
+    references:
+      - {key: tdsl_eac_2021, pmid: "33817805"}
+  - id: TCSL
+    species: Trichosanthes cucumerina
+    lectin: TCSL
+    role: bd_candidate
+    references:
+      - {key: tcsl_bd_eac_2012, pmid: "22185504"}
+      - {key: tcsl_fluorescence_2003, pmid: "12695033"}
+      - {key: tcsl_porphyrin_2001, pmid: "11683877"}
+  - id: MOSL
+    species: Moringa oleifera
+    lectin: MOSL
+    role: bd_candidate
+    references:
+      - {key: mosl_eac_2018, pmid: "29037871"}
+  - id: PgL
+    species: Punica granatum
+    lectin: PgL
+    role: bd_candidate
+    references:
+      - {key: pgl_eac_2024, pmid: "38037833"}
+  - id: STL
+    species: Solanum tuberosum
+    lectin: STL
+    role: bd_candidate
+    references:
+      - {key: stl_eac_2016, pmid: "26733170"}
+  - id: MCL
+    species: Momordica charantia
+    lectin: MCL
+    role: bd_candidate
+    references:
+      - {key: mcl_seed_2015, pmid: "25542240"}
+  - id: CPL
+    species: Cucurbita pepo
+    lectin: phloem sap lectin (CPL)
+    role: bd_candidate
+    references:
+      - {key: cpl_phloem_2024, pmid: "38893406"}
+  - id: AGL
+    species: Amaranthus gangeticus
+    lectin: AGL
+    role: bd_candidate
+    references:
+      - {key: agl_2021, pmid: "33878355"}
+  - id: GDL
+    species: Geodorum densiflorum
+    lectin: GDL
+    role: bd_candidate
+    references:
+      - {key: gdl_eac_2019, pmid: "30521911"}
+  - id: JACALIN
+    species: Artocarpus integrifolia
+    lectin: Jacalin
+    role: reference_comparator
+    references:
+      - {key: jacalin_t_antigen_2002, pmid: "12206779"}
+  - id: PEA
+    species: Pisum sativum
+    lectin: Pea lectin
+    role: bd_candidate
+    references:
+      - {key: pea_3a_1986, pmid: "3782132"}
+      - {key: pea_eac_2013, pmid: "23867650"}
+  - id: NNTL
+    species: Nymphaea nouchali
+    lectin: NNTL
+    role: bd_candidate
+    references:
+      - {key: nntl_2011, pmid: "21291421"}
+  - id: ARL
+    species: Asparagus racemosus
+    lectin: ARL
+    role: bd_candidate
+    references:
+      - {key: arl_gdl_2021, pmid: "34582909"}
+  - id: PNA
+    species: Arachis hypogaea
+    lectin: PNA
+    role: reference_comparator
+    references:
+      - {key: pna_structure_1994, pmid: "8278370"}
+  - id: SBA
+    species: Glycine max
+    lectin: SBA
+    role: reference_comparator
+    references:
+      - {key: sba_structure_1995, pmid: "7711015"}
+  - id: LCA
+    species: Lens culinaris
+    lectin: LCA
+    role: reference_comparator
+    references:
+      - {key: lca_structure_1993, pmid: "8260509"}
+
+# Additional records that are not tied to one candidate (papers by the network author, used for the network audit).
+network_records:
+  - {key: apios_tuber_2015, pmid: "25584830"}
+
+# Records kept in the registry but excluded from evidence grading (rubric exclusion X4).
+excluded_records:
+  - {key: excl_withdrawn_mannose_lectin_2018, pmid: "30502424", reason: "Publisher withdrawal notice; no scientific content (X4)."}
+  - {key: excl_gdl_corrigendum_2020, pmid: "32171584", reason: "Corrigendum to the GDL paper (PMID 30521911); administrative record without results (X4)."}
+
+# Non-candidate lectin papers used only to validate the extractor (gold set).
+validation_records:
+  - {key: val_prl_2025, pmid: "40081710"}
+  - {key: val_odoiporus_2021, pmid: "33974923"}
+  - {key: val_laetiporus_2021, pmid: "34936308"}
+  - {key: val_entadin_2020, pmid: "32685806"}
+  - {key: val_lyngabya_2020, pmid: "32526302"}
+  - {key: val_abl_2019, pmid: "31016184"}
+  - {key: val_pia_2016, pmid: "27525949"}
+  - {key: val_hol18_2012, pmid: "22778903"}
+  - {key: val_salmon_roe_2011, pmid: "21456624"}
+  - {key: val_curcuma_2010, pmid: "19838861"}
+  - {key: val_afl_2004, pmid: "15147981"}
+  - {key: val_conjugates_2024, pmid: "39601890"}
+  - {key: val_banlec_2026, pmid: "42170965"}
